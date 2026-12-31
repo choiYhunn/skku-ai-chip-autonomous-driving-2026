@@ -1,6 +1,8 @@
-# 4th SKKU AI Autonomous Driving Competition, AI-Chip Division — Bronze Award (Team)
+# Technical record — 4th SKKU AI Autonomous Driving Competition, AI-Chip Division — Bronze Award (Team)
 
-[한국어](README.md) | [English](README.en.md)
+The concise, updated project overview is available in [README.md](README.md). This document retains detailed implementation, reproduction and attribution notes.
+
+[Overview](README.md) · [한국어](README.ko.md)
 
 > A team project that integrated PYNQ DPU inference with PWM vehicle control, driving and parking modes, and fail-safe behavior. My role covered **steering and driving-control integration, ADC feedback, lane-loss recovery tuning, and vehicle-level debugging and validation**.
 
@@ -39,40 +41,11 @@ My role is not presented as sole authorship of a new perception algorithm. It is
 
 ## 4. System Architecture
 
-```mermaid
-flowchart LR
-    C["Camera"] --> D["DPU inference"]
-    D --> L["Lane geometry and errors"]
-    L --> S["Steering controller"]
-    A["ADC steering feedback"] --> S
-    S --> M["PWM motor command"]
-    U["Ultrasonic sensors"] --> P["Parking FSM"]
-    P --> M
-    R["Mode launcher"] --> D
-    R --> P
-    D --> F["Fail-Safe supervisor"]
-    L --> F
-    F --> S
-    F --> M
-    S --> G["Runtime and event log"]
-    F --> G
-```
+See the [engineering illustration and overview](README.md).
 
 ### Lane-loss fail-safe
 
-```mermaid
-flowchart TD
-    A["Frame received"] --> B{"Lane detected?"}
-    B -- "Yes" --> C["Update errors and steering"]
-    B -- "No" --> D["Record loss duration"]
-    D --> E{"Loss exceeds recovery threshold?"}
-    E -- "No" --> F["Temporary straight/recovery behavior"]
-    E -- "Yes" --> G["Reset stale lane state and continue recovery"]
-    C --> H["Clamp and output command"]
-    F --> H
-    G --> H
-    H --> I["Log state and event"]
-```
+See the [engineering illustration and overview](README.md).
 
 The current integrated runtime distinguishes transient lane loss from prolonged loss. It uses an approximately three-second recovery threshold so stale lane state does not continue to influence steering indefinitely.
 
